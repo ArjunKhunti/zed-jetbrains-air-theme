@@ -1,79 +1,138 @@
 # JetBrains Air Theme for Zed
 
-A dark Zed theme family inspired by the JetBrains Air IDE aesthetic.
+A low-glare dark theme family for [Zed](https://zed.dev), inspired by the
+focused visual hierarchy and restrained color system of JetBrains Air.
 
-## Included Themes
+JetBrains Air uses a dark neutral foundation, clear structural contrast, and
+purposeful syntax colors instead of rainbow highlighting. It is designed for
+long coding sessions across source code, configuration files, documentation,
+diffs, and terminal workflows.
 
-- `JetBrains Air Dark Blue`: the default JetBrains Air-inspired blue palette.
-- `JetBrains Air Dark Rosé`: a warm rose and violet variant.
-- `JetBrains Air Dark Forest`: a green, low-glare variant.
+## Themes
+
+- **JetBrains Air Dark Blue**: the default blue-accented palette.
+- **JetBrains Air Dark Rosé**: a warmer rose and violet palette.
+- **JetBrains Air Dark Forest**: a low-glare green palette.
+
+All variants share the same syntax roles and editor behavior. Only the palette
+changes.
+
+## Highlights
+
+- Consistent Tree-sitter and semantic-token roles for functions, methods,
+  types, properties, parameters, namespaces, decorators, and built-ins.
+- Intentional highlighting for Markdown, HTML, CSS selectors, diffs, Git
+  commits, configuration formats, and embedded code.
+- Balanced diagnostics, version-control states, terminal colors, and editor
+  surfaces.
+- Restrained saturation and predictable color meaning for comfortable
+  all-day use.
+
+## Screenshots
+
+Screenshots captured from Zed are stored in [`assets/screenshots/`](assets/screenshots/).
+
+| Theme | Preview |
+|-------|---------|
+| JetBrains Air Dark Blue | `assets/screenshots/dark-blue-typescript.png` |
+| JetBrains Air Dark Rosé | `assets/screenshots/dark-rose-python.png` |
+| JetBrains Air Dark Forest | `assets/screenshots/dark-forest-rust.png` |
+
+The full capture specification is documented in
+[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
+---
+
+*Screenshots will be added before the registry pull request. See the
+[screenshot guide](docs/SCREENSHOTS.md) for the capture matrix and quality
+standards.*
 
 ## Installation
 
-### From Zed
+### Zed Extension Registry
 
-After release, install the extension from Zed's extension store:
+After the extension is published:
 
 1. Open the command palette.
 2. Run `zed: extensions`.
 3. Search for `JetBrains Air`.
-4. Install the extension and select one of the `JetBrains Air` themes from the theme selector.
+4. Install the extension.
+5. Open `theme selector: toggle` and select a JetBrains Air variant.
 
-### Local Development
+### Development Install
 
-Install this repository as a dev extension from Zed:
+1. Clone this repository.
+2. In Zed, run `zed: install dev extension`.
+3. Select the repository directory.
+4. Choose a JetBrains Air variant from `theme selector: toggle`.
 
-1. Open the command palette.
-2. Run `zed: install dev extension`.
-3. Select this repository.
-4. Open the theme selector and choose one of the `JetBrains Air` themes.
+Zed should list all three variants. If it does not, open `zed: open log` and
+check for manifest or theme-schema errors.
 
-## Repository Layout
+## Development
 
-- `extension.toml`: Zed extension manifest.
-- `themes/jetbrains-air.json`: theme family definition using Zed's theme schema.
-- `LICENSE`: MIT license.
+The extension is intentionally static and contains no Rust or WebAssembly
+code.
 
-The theme file targets Zed's theme schema:
-`https://zed.dev/schema/themes/v0.2.0.json`.
-
-## Validation
-
-Before publishing, validate the theme JSON and extension manifest:
-
-```sh
-jq empty themes/jetbrains-air.json
-python3 -m jsonschema -i themes/jetbrains-air.json /tmp/zed-theme-schema.json
-python3 -c 'import tomllib, pathlib; tomllib.loads(pathlib.Path("extension.toml").read_text())'
+```text
+.
+├── extension.toml
+├── themes/
+│   └── jetbrains-air.json
+├── assets/
+│   └── screenshots/
+├── scripts/
+│   └── validate.py
+└── docs/
+    └── SCREENSHOTS.md
 ```
 
-To fetch the current Zed theme schema for local validation:
+Run the repository checks before opening a pull request:
 
 ```sh
-curl -fsSL https://zed.dev/schema/themes/v0.2.0.json -o /tmp/zed-theme-schema.json
+python3 scripts/validate.py
 ```
+
+To include validation against Zed's official theme schema:
+
+```sh
+curl -fsSL https://zed.dev/schema/themes/v0.2.0.json \
+  -o /tmp/zed-theme-schema.json
+python3 -m pip install jsonschema
+python3 scripts/validate.py --schema /tmp/zed-theme-schema.json
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the review checklist and
+[CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Publishing
 
-This repository is structured as a standalone Zed theme extension. Publish it by
-adding it as a submodule to `zed-industries/extensions` under the
-`extensions/jetbrains-air` path and adding a matching `extensions.toml` entry.
-The version in `zed-industries/extensions` must match the version in
-`extension.toml`.
+Zed extensions are published through
+[`zed-industries/extensions`](https://github.com/zed-industries/extensions).
+For the initial registry submission:
+
+1. Test this repository as a Zed dev extension.
+2. Push the release commit to the public repository's `main` branch.
+3. Add it as an HTTPS submodule at
+   `extensions/jetbrains-air-theme`.
+4. Add the following matching registry entry:
 
 ```toml
 [jetbrains-air-theme]
-submodule = "extensions/jetbrains-air"
+submodule = "extensions/jetbrains-air-theme"
 version = "0.0.1"
 ```
 
-Current manifest metadata:
+The submodule commit must be reachable from a branch, and the registry version
+must exactly match `extension.toml`.
 
-- Extension id: `jetbrains-air`
-- Extension name: `JetBrains Air`
-- Version: `0.0.1`
-- Repository: `https://github.com/ArjunKhunti/zed-jetbrains-air-theme`
+## Inspiration
+
+This theme is an independent project inspired by JetBrains Air's visual
+direction. It is not affiliated with or endorsed by JetBrains.
+
+JetBrains and related marks are trademarks of JetBrains s.r.o.
 
 ## License
 
-MIT
+[MIT](LICENSE)

@@ -1,0 +1,35 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  theme:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - name: Create validation environment
+        run: |
+          python3 -m venv /tmp/jetbrains-air-validation
+          /tmp/jetbrains-air-validation/bin/pip install jsonschema==4.25.1
+
+      - name: Download Zed theme schema
+        run: |
+          curl --fail --silent --show-error --location \
+            https://zed.dev/schema/themes/v0.2.0.json \
+            --output /tmp/zed-theme-schema.json
+
+      - name: Validate extension
+        run: |
+          /tmp/jetbrains-air-validation/bin/python scripts/validate.py \
+            --schema /tmp/zed-theme-schema.json
